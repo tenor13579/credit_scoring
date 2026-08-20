@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.cursor/
+
+# Environment
+.env
+.env.local
+
+# ML artifacts (keep structure, ignore large binaries in CI cache)
+models/*.joblib
+models/*.pkl
+models/metrics.json
+!models/.gitkeep
+mlruns/
+data/raw/
+data/processed/
+*.csv
+
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+
+# auto-added
+.env
