@@ -1,0 +1,51 @@
+data:
+  n_samples: 2500
+  n_faetures: 10
+  default_rate: 0.18
+  random_state: 42
+  test_size: 0.2
+
+features:
+  -  age
+  -  income
+  -  employment_years
+  -  debt_ratio
+  -  credit_history_months
+  -  num_open_credits
+  -  num_late_payments
+  -  loan_amount
+  -  loan_term_months
+  -  num_dependents
+
+model:
+  type: lightgbm
+  params:
+    objective: binary
+    metric: auc
+    boosting_type: gbdt 
+    num_leaves: 31  
+    learning_rate: 0.08
+    n_estimators: 80
+    max_depth: 6
+    min_child_samples: 20
+    subsample: 0.85
+    colsample_bytree: 0.85
+    class_weight: balanced
+    random_state: 42
+    verbosity: -1
+    n_jobs: -1
+
+training:
+  use_smote: false
+  threshold: 0.5
+  output_dir: models
+  model_filename: credit_model.joblib
+  metrics_filename: metrics.json
+  use_mlflow: false
+
+
+api:
+  title: Credit Scoring API
+  version: "1.0.0"
+  description: "API de scoring credit - prediction du risque de default"
+
