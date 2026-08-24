@@ -20,6 +20,7 @@ TARGET_COLUMN = "default"
 
 def generate_synthetic_credit_data(n_samples:2500, default_rate: 0.18, random_state: int = 42,) -> pd.DataFrame:
     rng = np.random.default_rng(random_state)
+    
     age = rng.integers(21,70,size = n_samples)
 
     income = rng.lognormal(mean = 10.5, sigma = 0.45, size = n_samples).clip(12_000,250_000)
